@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { mobileInput } from "@/lib/phone";
 import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { formatPrice, getShipping } from "@/lib/site-config";
@@ -215,7 +216,7 @@ function Checkout() {
                 <input className="input" value={form.name} onChange={set("name")} autoComplete="name" placeholder="Rahul Sharma" />
               </Field>
               <Field label="Mobile number *" error={errors.phone}>
-                <input className="input" value={form.phone} onChange={set("phone")} type="tel" inputMode="numeric" autoComplete="tel" placeholder="98765 43210" />
+                <input className="input" value={form.phone} onChange={(e) => set("phone")({ target: { value: mobileInput(e.target.value) } })} type="tel" inputMode="numeric" autoComplete="tel" placeholder="98765 43210" />
               </Field>
               <Field label="Email for order updates (optional)" error={errors.email} className="sm:col-span-2">
                 <input className="input" value={form.email} onChange={set("email")} type="email" inputMode="email" autoComplete="email" placeholder="you@email.com — we'll email your bill & order status" />

@@ -102,7 +102,7 @@ function Account() {
           {editing ? (
             <form onSubmit={save} className="space-y-3">
               <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" />
-              <input className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email (optional)" type="email" />
+              <input className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email" type="email" required={!!user.email} />
               <div className="flex gap-2">
                 <button type="submit" className="btn-primary !py-2 flex-1">Save</button>
                 <button type="button" onClick={() => setEditing(false)} className="btn-ghost !py-2 flex-1">Cancel</button>

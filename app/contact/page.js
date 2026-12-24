@@ -4,6 +4,7 @@ import { useState } from "react";
 import PageHero from "@/components/PageHero";
 import { useStore } from "@/components/StoreProvider";
 import { api } from "@/lib/api";
+import { mobileInput } from "@/lib/phone";
 
 const FIELD_LABEL = "block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2";
 const EMPTY = { name: "", phone: "", email: "", message: "", website: "" };
@@ -15,7 +16,8 @@ export default function ContactPage() {
   const [status, setStatus] = useState({ state: "idle", message: "" }); // idle | sending | sent | error
 
   function handleChange(e) {
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: name === "phone" ? mobileInput(value) : value }));
     if (errors[e.target.name]) setErrors((er) => ({ ...er, [e.target.name]: undefined }));
   }
 
